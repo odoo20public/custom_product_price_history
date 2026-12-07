@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="custom_product_price_history_inherited_purchase_view_order_form" model="ir.ui.view">
+        <field name="name">custom.product.price.history.purchase.order.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='products']/field[@name='order_line']/list/*[descendant-or-self::field[@name='price_unit']]"
+                   position="before">
+                <field name="previous_unit_price" readonly="1" optional="show"/>
+                <button name="show_product_purchase_lines"
+                        type="object"
+                        icon="fa-info-circle"
+                        title="Purchase History"
+                        invisible="not product_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="custom_purchase_order_line_tree" model="ir.ui.view">
+        <field name="name">custom.purchase.order.line.tree</field>
+        <field name="model">purchase.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Order Lines" default_order="id desc" create="false" edit="false" delete="false">
+                <field name="date_planned" widget="date"/>
+                <field name="partner_id" string="Vendor"/>
+                <field name="order_id"/>
+                <field name="product_qty" string="Quantity"/>
+                <field name="price_unit"/>
+                <field name="price_subtotal" sum="Total" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+</odoo>
